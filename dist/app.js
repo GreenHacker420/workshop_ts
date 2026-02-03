@@ -1,8 +1,9 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { apiReference } from '@scalar/hono-api-reference';
+import { swaggerUI } from '@hono/swagger-ui';
 import { TodoController } from './controllers/todo.controller.js';
 import { TodoRoutes } from './routes/todo.routes.js';
 export class App {
+    app;
     constructor() {
         this.app = new OpenAPIHono({ strict: false });
         this.setupErrorHandling();
@@ -12,7 +13,9 @@ export class App {
     setupRoutes() {
         const todoController = new TodoController();
         const todoRoutes = new TodoRoutes(todoController);
-        this.app.get('/', (c) => c.text('Hello Hono!'));
+        this.app.get('/', (c) => {
+            return c.redirect('/swagger');
+        });
         todoRoutes.register(this.app);
     }
     setupDocs() {
@@ -24,11 +27,7 @@ export class App {
                 description: 'A simple Todo API built with Hono, Zod, and OpenAPI',
             },
         });
-        this.app.get('/reference', apiReference({
-            spec: {
-                url: '/doc',
-            },
-        }));
+        this.app.get('/swagger', swaggerUI({ url: '/doc' }));
     }
     setupErrorHandling() {
         this.app.notFound((c) => c.text('Custom 404 Message', 404));

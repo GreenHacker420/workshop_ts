@@ -15,7 +15,7 @@ export const TodoSchema = z.object({
         description: 'Whether the todo is completed',
     }),
     createdAt: z.string().datetime().openapi({
-        example: '2024-01-01T00:00:00.000Z',
+        example: '2026-02-02T00:00:00.000Z',
         description: 'Creation timestamp',
     }),
 });

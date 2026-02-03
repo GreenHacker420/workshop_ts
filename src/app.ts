@@ -1,5 +1,5 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
-import { apiReference } from '@scalar/hono-api-reference'
+import { swaggerUI } from '@hono/swagger-ui'
 import { TodoController } from './controllers/todo.controller.js'
 import { TodoRoutes } from './routes/todo.routes.js'
 
@@ -31,14 +31,7 @@ export class App {
       },
     })
 
-    this.app.get(
-      '/reference',
-      apiReference({
-        spec: {
-          url: '/doc',
-        },
-      } as any)
-    )
+    this.app.get('/swagger', swaggerUI({ url: '/doc' }))
   }
 
   private setupErrorHandling() {
